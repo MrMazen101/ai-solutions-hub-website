@@ -12,6 +12,9 @@ npx json-server@0.17.4 db.json --port 3000
 Then open `index.html` in a browser. Without the API, the pages still load, but the services table
 and contact form show an error.
 
+The audio filtering notebook that used to be here is now
+[audio-filters](https://github.com/MrMazen101/audio-filters).
+
 ## Files
 
 - `index.html`, `about.html`, `products.html`, `contact.html`: pages
