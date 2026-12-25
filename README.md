@@ -3,6 +3,8 @@
 A four-page website for a fictional AI services company, built with plain HTML, CSS and JavaScript.
 The services table and the contact form use a local REST API from `json-server`.
 
+![Services page](docs/services.png)
+
 ## Run it
 
 ```bash
