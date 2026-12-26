@@ -29,10 +29,9 @@ function loadProducts() {
   if (!tbody) return;
 
   fetch(API_URL + "/products")
-    .then(function(response) {
-      if (!response.ok) throw new Error("API not running");
-      return response.json();
-    })
+    .then(readJson)
+    // Without the local API, for example on a static host, read the same list from the file.
+    .catch(() => fetch("db.json").then(readJson).then(data => data.products))
     .then(function(data) {
       tbody.innerHTML = ""; 
       
@@ -47,8 +46,13 @@ function loadProducts() {
     })
     .catch(function(error) {
       console.error("Error loading products:", error);
-      tbody.innerHTML = "<tr><td colspan='3' style='text-align:center; color:#ff9999;'>Failed to load data. Make sure JSON Server is running.</td></tr>";
+      tbody.innerHTML = "<tr><td colspan='3' style='text-align:center; color:#ff9999;'>The services could not be loaded.</td></tr>";
     });
+}
+
+function readJson(response) {
+  if (!response.ok) throw new Error("Request failed: " + response.status);
+  return response.json();
 }
 
 function setupFormValidation() {
@@ -82,21 +86,22 @@ function setupFormValidation() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newMessage)
       })
-      .then(response => response.json())
-      .then(data => {
-        var success = document.getElementById("form-success");
-        if (success) {
-          success.textContent = "✓ Message sent and saved to Database!";
-          success.style.display = "block";
-        }
+      .then(readJson)
+      .then(() => {
+        showResult("✓ Message sent and saved to Database!");
         form.reset();
       })
       .catch(error => {
         console.error("Error saving message:", error);
-        alert("Error: Make sure the Local API (JSON Server) is running in the terminal!");
+        showResult("This is a demo without a server, so your message was checked but not sent.");
       });
     }
   });
+}
+
+function showResult(msg) {
+  var result = document.getElementById("form-success");
+  if (result) { result.textContent = msg; result.style.display = "block"; }
 }
 
 function showError(id, msg) {
